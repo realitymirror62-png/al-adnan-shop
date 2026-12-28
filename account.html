@@ -18,7 +18,7 @@
 <main class="dashboard-wrap">
 <section class="dashboard-welcome"><span class="dashboard-kicker">AL ADNAN SHOP · CUSTOMER SPACE</span><h1>স্বাগতম, <span id="welcome-name">আপনার অ্যাকাউন্টে</span></h1><p>এখান থেকে নিজের প্রোফাইলের তথ্য দেখুন ও প্রয়োজন হলে আপডেট করুন।</p></section>
 <div class="dashboard-grid">
-<nav class="dashboard-nav" aria-label="Customer dashboard navigation"><h2>আমার অ্যাকাউন্ট</h2><a class="active" href="#profile">◉ আমার প্রোফাইল</a><span class="dashboard-coming-soon">▤ আমার অর্ডার · শিগগিরই</span></nav>
+<nav class="dashboard-nav" aria-label="Customer dashboard navigation"><h2>আমার অ্যাকাউন্ট</h2><a class="active" href="#profile">◉ আমার প্রোফাইল</a><a href="#orders">▤ আমার অর্ডার</a></nav>
 <section class="dashboard-card" id="profile">
 <div class="dashboard-card-head"><div><h2>প্রোফাইল তথ্য</h2><p>আপনার ব্যক্তিগত তথ্য এখানে আপডেট করতে পারবেন।</p></div></div>
 <form id="profile-form" class="profile-form">
@@ -30,6 +30,7 @@
 </form>
 <p class="dashboard-note">নিরাপত্তার জন্য আপনার ইমেইল ঠিকানা এখানে পরিবর্তন করা যাবে না। অর্ডার ও অন্যান্য সুবিধা পরবর্তী ধাপে যুক্ত করা হবে।</p>
 </section>
+<section class="dashboard-card orders-card" id="orders"><div class="dashboard-card-head"><div><h2>আমার অর্ডার</h2><p>নতুন কাজের অনুরোধ পাঠান এবং অর্ডারের অবস্থা দেখুন।</p></div></div><form id="order-form" class="profile-form order-form"><label>কোন সেবাটি প্রয়োজন?<select id="order-service" required><option value="">সেবা নির্বাচন করুন</option><option>Website Development</option><option>Graphic Design & Branding</option><option>Video Production & Editing</option><option>Digital Marketing</option><option>Social Media Management</option><option>Digital Business Setup</option><option>Other / Custom Request</option></select></label><label>আপনার কাজের বিস্তারিত<textarea id="order-description" rows="4" maxlength="3000" required placeholder="কী ধরনের কাজ প্রয়োজন, সংক্ষেপে লিখুন…"></textarea></label><p class="order-disclaimer">এটি একটি কাজের অনুরোধ। মূল্য ও সময়সীমা আলোচনা করে নিশ্চিত করা হবে; এখনই কোনো পেমেন্ট নেওয়া হচ্ছে না।</p><button class="button button-green profile-save" type="submit">অর্ডার অনুরোধ পাঠান</button><p id="order-message" class="dashboard-message" role="status" aria-live="polite"></p></form><div class="orders-list-wrap"><h3>আপনার আগের অনুরোধ</h3><div id="orders-list" class="orders-list"><p class="dashboard-note">অর্ডার লোড হচ্ছে…</p></div></div></section>
 </div>
 </main>
 </body></html>
