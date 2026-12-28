@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7f4"><meta name="robots" content="noindex,nofollow">
+<title>Admin Dashboard — AL ADNAN SHOP</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="admin.js" defer></script>
+</head>
+<body class="dashboard-page">
+<header class="dashboard-top"><a href="./"><img src="assets/file_00000000390c9211a1e5abf4e6ad8a84.png" alt="AL ADNAN SHOP"></a><div class="dashboard-top-actions"><a class="button button-soft" href="./">ওয়েবসাইটে ফিরুন</a><button class="button button-dark" id="admin-logout" type="button">Logout</button></div></header>
+<main class="admin-wrap">
+<section class="dashboard-welcome"><span class="dashboard-kicker">AL ADNAN SHOP · PRIVATE ADMIN AREA</span><h1>অ্যাডমিন ড্যাশবোর্ড</h1><p>কাস্টমারের কাজের অনুরোধ দেখুন, মূল্য নির্ধারণ করুন এবং কাজের অবস্থা আপডেট করুন।</p></section>
+<section class="admin-toolbar"><div><h2>সকল অর্ডার</h2><p id="admin-count">অর্ডার লোড হচ্ছে…</p></div><button class="button button-green" id="admin-refresh" type="button">↻ রিফ্রেশ</button></section>
+<p id="admin-message" class="dashboard-message" role="status" aria-live="polite"></p>
+<div id="admin-orders" class="admin-orders"><div class="dashboard-card">অর্ডার লোড হচ্ছে…</div></div>
+</main>
+</body></html>
