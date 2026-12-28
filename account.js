@@ -8,6 +8,7 @@
   const signupForm = document.getElementById("signup-form");
   const loginForm = document.getElementById("login-form");
   const resetForm = document.getElementById("reset-form");
+  const updatePasswordForm = document.getElementById("update-password-form");
   const sessionBox = document.getElementById("account-session");
   const userLabel = document.getElementById("account-user");
   let client = null;
@@ -22,6 +23,7 @@
     signupForm.hidden = tab !== "signup";
     loginForm.hidden = tab !== "login";
     resetForm.hidden = tab !== "reset";
+    updatePasswordForm.hidden = tab !== "update";
     sessionBox.hidden = true;
     modal.querySelectorAll("[data-account-tab]").forEach(button => {
       button.classList.toggle("active", button.dataset.accountTab === tab);
@@ -116,7 +118,24 @@
     finally { submit.disabled = false; }
   });
 
-  document.getElementById("account-logout").addEventListener("click", async () => {
+
+  updatePasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const password = String(new FormData(updatePasswordForm).get("password") || "");
+    const submit = updatePasswordForm.querySelector('[type="submit"]');
+    submit.disabled = true; showMessage("নতুন পাসওয়ার্ড সংরক্ষণ হচ্ছে…");
+    try {
+      const { error } = await getClient().auth.updateUser({ password });
+      if (error) throw error;
+      updatePasswordForm.reset();
+      setTab("login");
+      showMessage("পাসওয়ার্ড পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
+      const cleanUrl = window.location.pathname + window.location.search;
+      window.history.replaceState({}, document.title, cleanUrl);
+    } catch (error) { showMessage(error.message || "পাসওয়ার্ড পরিবর্তন করা যায়নি।", true); }
+    finally { submit.disabled = false; }
+  });
+\n  document.getElementById("account-logout").addEventListener("click", async () => {
     try {
       const { error } = await getClient().auth.signOut();
       if (error) throw error;
