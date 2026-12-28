@@ -135,7 +135,8 @@
     } catch (error) { showMessage(error.message || "পাসওয়ার্ড পরিবর্তন করা যায়নি।", true); }
     finally { submit.disabled = false; }
   });
-\n  document.getElementById("account-logout").addEventListener("click", async () => {
+
+  document.getElementById("account-logout").addEventListener("click", async () => {
     try {
       const { error } = await getClient().auth.signOut();
       if (error) throw error;
