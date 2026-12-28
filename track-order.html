@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7f4"><meta name="description" content="Track your AL ADNAN SHOP service request securely.">
+<title>Track Your Order — AL ADNAN SHOP</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tracking-page">
+<header class="dashboard-top">
+<a href="./" aria-label="AL ADNAN SHOP home"><img src="assets/file_00000000390c9211a1e5abf4e6ad8a84.png" alt="AL ADNAN SHOP"></a>
+<div class="dashboard-top-actions"><a class="button button-soft" href="./">ওয়েবসাইটে ফিরুন</a><a class="button button-dark" href="account.html">আমার Dashboard</a></div>
+</header>
+<main class="tracking-main">
+<section class="tracking-hero"><span class="dashboard-kicker">AL ADNAN SHOP · ORDER TRACKING</span><h1>আপনার অর্ডারের অবস্থা জানুন</h1><p>অর্ডার নম্বর ও অর্ডারের সময় ব্যবহৃত ইমেইল দিয়ে নিরাপদে অগ্রগতি দেখুন।</p></section>
+<section class="tracking-card">
+<form id="tracking-form" class="tracking-form">
+<label>অর্ডার নম্বর<input id="tracking-number" name="order_number" required maxlength="30" autocomplete="off" placeholder="ADS-YYMMDD-XXXXXXXX"></label>
+<label>অর্ডারের ইমেইল<input id="tracking-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="আপনার অ্যাকাউন্টের ইমেইল"></label>
+<p class="tracking-help">অর্ডার নম্বরটি আপনার Customer Dashboard-এ পাওয়া যাবে। নিরাপত্তার জন্য অর্ডারের সঙ্গে যুক্ত ইমেইলও দিতে হবে।</p>
+<button class="button button-green tracking-submit" type="submit">অর্ডার খুঁজুন</button>
+<p id="tracking-message" class="tracking-message" role="status" aria-live="polite"></p>
+</form>
+<section id="tracking-result" class="tracking-result" hidden aria-live="polite">
+<div class="tracking-result-head"><strong id="result-number"></strong><span id="result-status"></span></div>
+<div class="tracking-details">
+<div class="tracking-detail"><small>সেবা</small><strong id="result-service"></strong></div>
+<div class="tracking-detail"><small>অনুরোধের তারিখ</small><strong id="result-created"></strong></div>
+<div class="tracking-detail"><small>সর্বশেষ আপডেট</small><strong id="result-updated"></strong></div>
+<div class="tracking-detail"><small>মূল্য</small><strong id="result-amount"></strong></div>
+</div>
+<div id="tracking-progress" class="tracking-progress">
+<div class="tracking-step" data-step="pending">অনুরোধ গ্রহণ</div>
+<div class="tracking-step" data-step="in_progress">কাজ চলছে</div>
+<div class="tracking-step" data-step="completed">সম্পন্ন</div>
+</div>
+<p id="tracking-cancelled" class="tracking-cancelled" hidden>এই অর্ডারটি বাতিল করা হয়েছে। বিস্তারিত জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
+</section>
+</section>
+</main>
+<script>
+(() => {
+  const form = document.getElementById("tracking-form");
+  const message = document.getElementById("tracking-message");
+  const result = document.getElementById("tracking-result");
+  const labels = {pending:"অনুরোধ গ্রহণ করা হয়েছে",in_progress:"কাজ চলছে",completed:"সম্পন্ন",cancelled:"বাতিল"};
+  const say = (text, error=false) => { message.textContent=text; message.classList.toggle("is-error",error); };
+  const date = value => value ? new Date(value).toLocaleString("bn-BD",{dateStyle:"medium",timeStyle:"short"}) : "—";
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button=form.querySelector("button[type=submit]");
+    const order_number=document.getElementById("tracking-number").value.trim().toUpperCase();
+    const email=document.getElementById("tracking-email").value.trim();
+    result.hidden=true; button.disabled=true; say("অর্ডার খোঁজা হচ্ছে…");
+    try {
+      const response=await fetch("/.netlify/functions/track-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_number,email})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data.error||"অর্ডার পাওয়া যায়নি। তথ্য যাচাই করে আবার চেষ্টা করুন।");
+      const order=data.order;
+      document.getElementById("result-number").textContent=order.order_number;
+      document.getElementById("result-status").textContent=labels[order.status]||"অবস্থা আপডেট হচ্ছে";
+      document.getElementById("result-service").textContent=order.service_name;
+      document.getElementById("result-created").textContent=date(order.created_at);
+      document.getElementById("result-updated").textContent=date(order.updated_at);
+      document.getElementById("result-amount").textContent=order.amount==null?"মূল্য আলোচনা সাপেক্ষে":Number(order.amount).toLocaleString("bn-BD")+" "+(order.currency||"BDT");
+      const steps=[...document.querySelectorAll(".tracking-step")];
+      const progress={pending:0,in_progress:1,completed:2};
+      steps.forEach((step,index)=>{step.classList.toggle("done",order.status!=="cancelled" && index<=(progress[order.status]??-1));step.classList.toggle("current",order.status!=="cancelled" && index===(progress[order.status]??-1));});
+      document.getElementById("tracking-progress").hidden=order.status==="cancelled";
+      document.getElementById("tracking-cancelled").hidden=order.status!=="cancelled";
+      result.hidden=false; say("আপনার অর্ডার পাওয়া গেছে।");
+    } catch(error) { say(error.message||"এই মুহূর্তে অর্ডার খোঁজা যাচ্ছে না।",true); }
+    finally { button.disabled=false; }
+  });
+})();
+</script>
+</body></html>
