@@ -111,7 +111,7 @@
     const submit = resetForm.querySelector('[type="submit"]');
     submit.disabled = true; showMessage("রিসেট লিংক পাঠানো হচ্ছে…");
     try {
-      const { error } = await getClient().auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/account.html" });
+      const { error } = await getClient().auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
       if (error) throw error;
       showMessage("ইমেইল দেওয়া থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
     } catch (error) { showMessage(error.message || "রিসেট লিংক পাঠানো যায়নি।", true); }
