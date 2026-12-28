@@ -29,3 +29,16 @@ body.account-lock{overflow:hidden}
 .account-session p{font-size:11px;overflow-wrap:anywhere;color:#30483a}
 .account-session .button{cursor:pointer;border:1px solid #dfe8e1}
 @media(max-width:480px){.account-panel{padding:24px 19px;border-radius:14px}.account-panel h2{font-size:22px}.account-actions{gap:8px}.account-actions .button{padding:11px 13px}}
+
+/* Customer portal positioned directly below the hero */
+.customer-portal-section{background:#f0f5f1;padding:34px 32px;border-bottom:1px solid #e4e9e5}
+.customer-portal-inner{width:min(1120px,100%);margin:0 auto}
+.customer-portal-section .portal-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 30px;box-shadow:0 12px 34px #1735220d;border:1px solid #e3ebe5}
+.portal-heading{display:flex;align-items:center;gap:20px;min-width:0;position:relative;z-index:1}
+.portal-heading .portal-logo{flex:0 0 66px;margin:0}
+.portal-heading h2{font-size:20px;line-height:1.35;margin:7px 0 4px;letter-spacing:-.4px}
+.portal-heading p{font-size:11px;color:#718077;line-height:1.7;margin:0}
+.customer-portal-section .account-actions{flex:0 0 auto;margin:0}
+.customer-portal-section .portal-status{display:none}
+@media(max-width:760px){.customer-portal-section{padding:24px 20px}.customer-portal-section .portal-card{display:block;padding:20px}.portal-heading{align-items:flex-start;gap:13px}.portal-heading .portal-logo{flex-basis:54px;width:54px;height:54px}.portal-heading h2{font-size:17px}.portal-heading p{font-size:10px}.customer-portal-section .account-actions{margin:18px 0 0 67px}}
+@media(max-width:390px){.portal-heading{display:block}.portal-heading .portal-logo{margin-bottom:12px}.customer-portal-section .account-actions{margin-left:0}}
