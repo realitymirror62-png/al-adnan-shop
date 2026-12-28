@@ -1,29 +1,16 @@
 # AL ADNAN SHOP
 
-**Your Digital World, One Place.**  
-বাংলা: **এক প্ল্যাটফর্মে সব ডিজিটাল সমাধান।**
+**YOUR DIGITAL WORLD, ONE PLACE.**
 
-A premium, responsive, bilingual (Bangla / English) digital-services website foundation.
+## Premium multi-colour redesign (preview branch)
 
-## Current foundation
+This branch introduces a complete visual redesign direction:
+- Responsive, bilingual Bangla/English layout.
+- Balanced white, deep green, black, gold, blue and service-specific accent colours.
+- Custom inline SVG service icons (not emoji placeholders).
+- New hero, brand story, service cards, process section and contact panel.
+- Mobile navigation and remembered language preference.
+- Original brand artwork is referenced from `assets/al-adnan-horizontal.webp` and `assets/al-adnan-seal.webp`.
 
-- Premium black, gold and ivory visual direction.
-- Responsive desktop and mobile layout.
-- Bangla / English language switch with remembered preference.
-- Mobile navigation.
-- Service overview and project process sections.
-- Temporary AA text monogram and favicon. The approved original brand logo is not yet available in the repository; replace the reserved temporary identity assets only after the original file is supplied.
-
-## Run locally
-
-This is a static HTML, CSS and JavaScript site. Open `index.html` in a browser or deploy the repository to Vercel as a static site. No build command or output directory is required.
-
-## Important implementation status
-
-This is Phase 1's visual website foundation. The customer order form, order tracking, customer accounts, admin dashboard, database, authentication, file uploads and payment integrations are **not connected yet**. They require the planned Supabase setup and separate implementation/testing. The contact section intentionally does not claim to accept orders until that backend is ready.
-
-## Brand and scope
-
-AL ADNAN SHOP offers digital services such as website development, graphic design and branding, video production, digital marketing, social media management and legitimate digital-business setup.
-
-**Tagline:** YOUR DIGITAL WORLD, ONE PLACE.
+## Important
+This is a visual redesign preview. Customer accounts, order submission, order tracking, admin dashboard, database, authentication, file uploads and payment integrations are not active and are not claimed to be active. Do not merge this branch into main or switch the production deploy branch until the owner reviews and approves the preview.
