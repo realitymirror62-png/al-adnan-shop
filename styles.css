@@ -97,3 +97,22 @@ body.account-lock{overflow:hidden}
 .tracking-step.current{border-color:#d0aa4e;color:#936d1c}
 .tracking-cancelled{margin-top:16px;padding:12px;background:#fff1ef;color:#a13d35;border-radius:9px;font-size:11px}
 @media(max-width:600px){.tracking-main{margin:24px auto 45px}.tracking-hero{padding:23px}.tracking-card{padding:18px}.tracking-details{grid-template-columns:1fr}.tracking-progress{gap:5px}.tracking-step{font-size:9px}}
+
+/* Secure admin dashboard presentation */
+.admin-wrap{width:min(1120px,calc(100% - 36px));margin:38px auto 70px}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0 12px}
+.admin-toolbar h2{font-size:19px;margin:0 0 5px}.admin-toolbar p{font-size:11px;color:#78867d;margin:0}
+.admin-orders{display:grid;gap:14px;margin-top:14px}
+.admin-order{padding:20px}
+.admin-order-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-order-head strong{font-size:12px;letter-spacing:.4px}
+.admin-order-head p{font-size:10px;color:#7b897f;margin:6px 0 0}
+.admin-customer{display:grid;gap:4px;background:#f3f7f4;border-radius:9px;padding:12px;margin-top:15px}
+.admin-customer strong{font-size:11px}.admin-customer span{font-size:10px;color:#748178}
+.admin-description{font-size:11px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#526258;margin:14px 0}
+.admin-edit-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;border-top:1px solid #e8eee9;padding-top:15px}
+.admin-edit-form label{display:grid;gap:7px;font-size:10px;font-weight:800;color:#435248}
+.admin-edit-form select,.admin-edit-form input{width:100%;min-width:0;border:1px solid #dfe8e1;border-radius:8px;padding:11px;font:inherit;font-size:12px;background:#fff;color:#1a2920}
+.admin-edit-form button{border:0;cursor:pointer;white-space:nowrap}
+.admin-save-message{grid-column:1/-1;min-height:16px;margin:0;font-size:10px;color:#147a50}
+@media(max-width:700px){.admin-wrap{margin:22px auto 45px}.admin-order{padding:16px}.admin-edit-form{grid-template-columns:1fr}.admin-edit-form button{justify-self:start}.admin-toolbar h2{font-size:17px}}
