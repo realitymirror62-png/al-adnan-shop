@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7f4"><meta name="robots" content="noindex,nofollow">
+<title>My Customer Dashboard — AL ADNAN SHOP</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="customer-dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+<header class="dashboard-top">
+<a href="./" aria-label="AL ADNAN SHOP home"><img src="assets/file_00000000390c9211a1e5abf4e6ad8a84.png" alt="AL ADNAN SHOP"></a>
+<div class="dashboard-top-actions"><a class="button button-soft" href="./">ওয়েবসাইটে ফিরুন</a><button class="button button-dark" id="dashboard-logout" type="button">Logout</button></div>
+</header>
+<main class="dashboard-wrap">
+<section class="dashboard-welcome"><span class="dashboard-kicker">AL ADNAN SHOP · CUSTOMER SPACE</span><h1>স্বাগতম, <span id="welcome-name">আপনার অ্যাকাউন্টে</span></h1><p>এখান থেকে নিজের প্রোফাইলের তথ্য দেখুন ও প্রয়োজন হলে আপডেট করুন।</p></section>
+<div class="dashboard-grid">
+<nav class="dashboard-nav" aria-label="Customer dashboard navigation"><h2>আমার অ্যাকাউন্ট</h2><a class="active" href="#profile">◉ আমার প্রোফাইল</a><a href="#orders" aria-disabled="true">▤ আমার অর্ডার</a></nav>
+<section class="dashboard-card" id="profile">
+<div class="dashboard-card-head"><div><h2>প্রোফাইল তথ্য</h2><p>আপনার ব্যক্তিগত তথ্য এখানে আপডেট করতে পারবেন।</p></div></div>
+<form id="profile-form" class="profile-form">
+<label>পূর্ণ নাম<input id="profile-name" name="full_name" type="text" maxlength="100" autocomplete="name" required placeholder="আপনার পূর্ণ নাম"></label>
+<label>ইমেইল ঠিকানা<input id="profile-email" type="email" readonly aria-readonly="true"></label>
+<label>ফোন নম্বর<input id="profile-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="আপনার ফোন নম্বর (ঐচ্ছিক)"></label>
+<button class="button button-green profile-save" type="submit">পরিবর্তন সংরক্ষণ করুন</button>
+<p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite"></p>
+</form>
+<p class="dashboard-note">নিরাপত্তার জন্য আপনার ইমেইল ঠিকানা এখানে পরিবর্তন করা যাবে না। অর্ডার ও অন্যান্য সুবিধা পরবর্তী ধাপে যুক্ত করা হবে।</p>
+</section>
+</div>
+</main>
+</body></html>
