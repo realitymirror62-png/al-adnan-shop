@@ -52,7 +52,7 @@
       const { data, error } = await getClient().auth.getSession();
       if (error) throw error;
       if (data.session?.user) {
-        signupForm.hidden = loginForm.hidden = resetForm.hidden = true;
+        signupForm.hidden = loginForm.hidden = resetForm.hidden = updatePasswordForm.hidden = true;
         sessionBox.hidden = false;
         userLabel.textContent = "লগইন করা আছে: " + data.session.user.email;
       }
@@ -75,12 +75,12 @@
     submit.disabled = true; showMessage("অ্যাকাউন্ট তৈরি হচ্ছে…");
     try {
       const { data: result, error } = await getClient().auth.signUp({
-        email, password, options: { emailRedirectTo: window.location.origin, data: { full_name } }
+        email, password, options: { emailRedirectTo: window.location.origin + "/account.html", data: { full_name } }
       });
       if (error) throw error;
       if (result.session) {
-        showMessage("অ্যাকাউন্ট তৈরি হয়েছে এবং আপনি লগইন করেছেন।");
-        await refreshSession();
+        showMessage("অ্যাকাউন্ট তৈরি হয়েছে। Dashboard-এ নেওয়া হচ্ছে…");
+        window.location.assign("./account.html");
       } else {
         showMessage("অ্যাকাউন্ট তৈরি হয়েছে। ইমেইলে পাঠানো confirmation link খুলে ইমেইল নিশ্চিত করুন।");
         signupForm.reset();
@@ -99,8 +99,8 @@
         email: String(data.get("email") || "").trim(), password: String(data.get("password") || "")
       });
       if (error) throw error;
-      showMessage("সফলভাবে লগইন হয়েছে।");
-      await refreshSession();
+      showMessage("সফলভাবে লগইন হয়েছে। Dashboard-এ নেওয়া হচ্ছে…");
+      window.location.assign("./account.html");
     } catch (error) { showMessage(error.message || "লগইন করা যায়নি।", true); }
     finally { submit.disabled = false; }
   });
@@ -111,7 +111,7 @@
     const submit = resetForm.querySelector('[type="submit"]');
     submit.disabled = true; showMessage("রিসেট লিংক পাঠানো হচ্ছে…");
     try {
-      const { error } = await getClient().auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+      const { error } = await getClient().auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/account.html" });
       if (error) throw error;
       showMessage("ইমেইল দেওয়া থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
     } catch (error) { showMessage(error.message || "রিসেট লিংক পাঠানো যায়নি।", true); }
@@ -147,8 +147,8 @@
   try {
     const url = new URL(window.location.href);
     if (url.hash.includes("type=recovery")) {
-      openModal("login");
-      showMessage("ইমেইলের রিসেট লিংক দিয়ে ফিরে এসেছেন। নতুন পাসওয়ার্ড সেট করার ধাপ পরবর্তী আপডেটে যুক্ত হবে।");
+      openModal("update");
+      showMessage("নতুন পাসওয়ার্ড সেট করুন।");
     }
   } catch (_) {}
 })();
