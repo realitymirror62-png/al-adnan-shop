@@ -35,7 +35,7 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("account-lock");
     setTab(tab);
-    if (client) refreshSession();
+    refreshSession();
   }
   function closeModal() {
     modal.classList.remove("is-open");
