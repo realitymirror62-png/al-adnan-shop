@@ -1,45 +1,15 @@
 (() => {
-  const body = document.body;
-  const langButton = document.querySelector(".language-switch");
-  const langLabel = langButton?.querySelector("span");
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
-
-  function setLanguage(language) {
-    const isBangla = language === "bn";
-    document.documentElement.lang = isBangla ? "bn" : "en";
-    body.classList.toggle("lang-bn", isBangla);
-    document.querySelectorAll("[data-en][data-bn]").forEach((element) => {
-      element.innerHTML = isBangla ? element.dataset.bn : element.dataset.en;
-    });
-    if (langLabel) langLabel.textContent = isBangla ? "EN" : "বাংলা";
-    if (langButton) {
-      langButton.setAttribute("aria-pressed", String(isBangla));
-      langButton.setAttribute("aria-label", isBangla ? "Switch to English" : "বাংলায় পরিবর্তন করুন");
-    }
-    try { localStorage.setItem("alAdnanLanguage", language); } catch (_) {}
+  const body=document.body, langButton=document.querySelector(".language-switch");
+  const menuButton=document.querySelector(".menu-toggle"), nav=document.querySelector(".nav");
+  function setLanguage(lang){
+    const bn=lang==="bn";document.documentElement.lang=bn?"bn":"en";body.classList.toggle("lang-bn",bn);
+    document.querySelectorAll("[data-en][data-bn]").forEach(el=>{el.innerHTML=bn?el.dataset.bn:el.dataset.en;});
+    if(langButton){langButton.textContent=bn?"EN":"বাংলা";langButton.setAttribute("aria-label",bn?"Switch to English":"বাংলায় পরিবর্তন করুন");}
+    try{localStorage.setItem("alAdnanLanguage",lang);}catch(_){}
   }
-
-  langButton?.addEventListener("click", () => {
-    setLanguage(document.documentElement.lang === "bn" ? "en" : "bn");
-  });
-
-  menuButton?.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  });
-
-  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton?.setAttribute("aria-expanded", "false");
-  }));
-
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  try {
-    const savedLanguage = localStorage.getItem("alAdnanLanguage");
-    if (savedLanguage === "bn") setLanguage("bn");
-  } catch (_) {}
+  langButton?.addEventListener("click",()=>setLanguage(document.documentElement.lang==="bn"?"en":"bn"));
+  menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");});
+  nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
+  const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+  try{if(localStorage.getItem("alAdnanLanguage")==="en")setLanguage("en");}catch(_){}
 })();
